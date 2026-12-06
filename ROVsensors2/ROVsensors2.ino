@@ -13,19 +13,12 @@ const int LEAKAGE_PIN = 27;
 const int LEAKAGE_ACTIVE_STATE = HIGH;
 const unsigned long PRINT_INTERVAL = 500;
 
-// ==================================
-// SENSOR OBJECTS
-// ==================================
-
 BNO085Sensor imu("ROV IMU", IMU_ADDRESS);
 DepthSensor depthSensor(1025.0, 1013.25);
 LeakageSensor leakageSensor(
     LEAKAGE_PIN,
     LEAKAGE_ACTIVE_STATE
 );
-// ==================================
-// SETUP
-// ==================================
 void setup() {
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
@@ -34,9 +27,6 @@ void setup() {
     depthSensor.begin();
     leakageSensor.begin();
 }
-// ==================================
-// LOOP
-// ==================================
 void loop() {
     imu.readData();
     depthSensor.readData();

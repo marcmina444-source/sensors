@@ -1,7 +1,6 @@
 
 #ifndef DEPTH_SENSOR_H
 #define DEPTH_SENSOR_H
-
 #include <Wire.h>
 #include <MS5837.h>
 class DepthSensor {
