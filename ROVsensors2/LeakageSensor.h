@@ -8,7 +8,7 @@ private:
     int wetState;
     bool wet = false;
 public:
-    LeakageSensor(int sensorPin, int activeState = HIGH);
+    LeakageSensor(int sensorPin, int activeState = 1);
     void begin();
     bool readData();
     bool isWet();
